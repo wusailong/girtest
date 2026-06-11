@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html  lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>登录系统</title>
+  <meta name="description" content="">
+  <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+  <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+  <link href="../static/css/style.css" th:href="@{/css/style.css}" rel="stylesheet"/>
+  <link href="../static/css/login.min.css" th:href="@{/css/login.min.css}" rel="stylesheet"/>
+  <link href="../static/ruoyi/css/ry-ui.css" th:href="@{/ruoyi/css/ry-ui.css?v=4.1.0}" rel="stylesheet"/>
+  <!--[if lt IE 9]>
+  <meta http-equiv="refresh" content="0;ie.html" />
+  <![endif]-->
+  <link rel="shortcut icon" href="../static/favicon.ico" th:href="@{favicon.ico}"/>
+  <style type="text/css">label.error { position:inherit;  }</style>
+  <script>
+    if(window.top!==window.self){window.top.location=window.location};
+  </script>
+  <style>
+    .form-control{
+      height:48px;
+    }
+    .control-label{
+      margin-top:24px;
+    }
+  </style>
+</head>
+
+<body class="signin">
+
+<div class="signinpanel">
+  <div class="row">
+    <div class="col-sm-1">
+      <div class="signin-info">
+        <div class="logopanel m-b">
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-8">
+      <form id="signupForm">
+        <h4 class="no-margins" style="color:#000;font-size:18px;text-align:center;">系统登录</h4>
+        <h4 class="form-header h4"></h4>
+        <div class="row">
+          <div class="col-xs-3">
+            <label  class="control-label "   style="color:#000;font-size:18px;">账号：</label>
+          </div>
+          <div class="col-xs-9">
+            <input type="text"     name="username" class="form-control uname"     placeholder="" value=""    />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-3">
+            <label  class="control-label "   style="color:#000;font-size:18px;">密码：</label>
+          </div>
+          <div class="col-xs-9">
+            <input type="password" name="password" class="form-control pword"     placeholder=""   value="" />
+          </div>
+        </div>
+        <div class="row m-t" th:if="${captchaEnabled==true}">
+          <div class="col-xs-3">
+            <label  class="control-label "   style="color:#000;font-size:18px; margin-top:24px">验证码：</label>
+          </div>
+          <div class="col-xs-5">
+            <input type="text" name="validateCode" class="form-control code" placeholder="" maxlength="5" autocomplete="off">
+          </div>
+          <div class="col-xs-4">
+            <a href="javascript:void(0);" title="点击更换验证码" >
+              <img th:src="@{captcha/captchaImage(type=${captchaType})}" class="imgcode" width="85%" style="margin-top:20px;"/>
+            </a>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnSubmit" data-loading="正在验证登录，请稍后...">登录</button>
+        <button id="regist" type = "button" class="btn btn-success btn-block" >注册</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script th:inline="javascript"> var ctx = [[@{/}]]; var captchaType = [[${captchaType}]]; </script>
+<!-- 全局js -->
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/js/bootstrap.min.js" th:src="@{/js/bootstrap.min.js}"></script>
+<!-- 验证插件 -->
+<script src="../static/ajax/libs/validate/jquery.validate.min.js" th:src="@{/ajax/libs/validate/jquery.validate.min.js}"></script>
+<script src="../static/ajax/libs/validate/messages_zh.min.js" th:src="@{/ajax/libs/validate/messages_zh.min.js}"></script>
+<script src="../static/ajax/libs/layer/layer.min.js" th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script src="../static/ruoyi/js/ry-ui.js" th:src="@{/ruoyi/js/ry-ui.js?v=4.1.0}"></script>
+<script src="../static/ruoyi/login.js" th:src="@{/ruoyi/login.js}"></script>
+<script>
+  $("#regist").click(function(){
+    $.modal.open("注册用户","/regist", '1200', '800');
+  });
+</script>
+</body>
+</html>
